@@ -1,4 +1,7 @@
-<img src="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner.png" alt="DataPhile. I build and run the compute behind PureTensor. Six RTX PRO 6000 Blackwell GPUs, 96 GB each, 576 GB in all; 20 nodes on a 200 GbE fabric." width="100%"/>
+<p>
+  <a href="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner-light.png?v=2#gh-light-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner-light.png?v=2#gh-light-mode-only" alt="DataPhile. I build and run the compute behind PureTensor. Six RTX PRO 6000 Blackwell GPUs, 96 GB each, 576 GB in all; 20 nodes on a 200 GbE fabric." width="100%"></a>
+  <a href="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner.png?v=2#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner.png?v=2#gh-dark-mode-only" alt="DataPhile. I build and run the compute behind PureTensor. Six RTX PRO 6000 Blackwell GPUs, 96 GB each, 576 GB in all; 20 nodes on a 200 GbE fabric." width="100%"></a>
+</p>
 
 I build and run the compute behind PureTensor, where we quantize open models and serve them.
 
