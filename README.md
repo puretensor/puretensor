@@ -1,18 +1,25 @@
 <p>
-  <a href="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner-light.png?v=2#gh-light-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner-light.png?v=2#gh-light-mode-only" alt="DataPhile. I build and run the compute behind PureTensor. Six RTX PRO 6000 Blackwell GPUs, 96 GB each, 576 GB in all; 20 nodes on a 200 GbE fabric." width="100%"></a>
-  <a href="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner.png?v=2#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/main/dataphile-banner.png?v=2#gh-dark-mode-only" alt="DataPhile. I build and run the compute behind PureTensor. Six RTX PRO 6000 Blackwell GPUs, 96 GB each, 576 GB in all; 20 nodes on a 200 GbE fabric." width="100%"></a>
+  <a href="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner-light.png?v=3#gh-light-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner-light.png?v=3#gh-light-mode-only" alt="DataPhile fleet. Four Blackwell GPUs on TensorCore and two on fox0 provide 576 GB of GPU memory. fox1 runs CPU jobs. Ceph provides 173 TiB raw storage across four hosts, and K3s spans 17 nodes." width="100%"></a>
+  <a href="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner.png?v=3#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner.png?v=3#gh-dark-mode-only" alt="DataPhile fleet. Four Blackwell GPUs on TensorCore and two on fox0 provide 576 GB of GPU memory. fox1 runs CPU jobs. Ceph provides 173 TiB raw storage across four hosts, and K3s spans 17 nodes." width="100%"></a>
 </p>
 
 I build and run the compute behind PureTensor, where we quantize open models and serve them.
 
 ## The rig
 
-- 20 nodes
-- 6x NVIDIA RTX PRO 6000 Blackwell, 96 GB each: 576 GB of GPU memory
-- AMD Ryzen Threadripper Zen 5 (9000 series) workstation with 512 GB of memory
-- 200 GbE fabric between the compute nodes, and a 400 GbE link between the two GPU servers
-- Ceph for bulk storage
-- Ray to spread work across the nodes, vLLM to serve models
+My six NVIDIA RTX PRO 6000 Blackwell GPUs are split across two hosts. Each card has 96 GB of VRAM, for 576 GB across the fleet. A 400 GbE link connects TensorCore and fox0.
+
+| Node | CPU and system RAM | Compute role |
+| --- | --- | --- |
+| **TensorCore** | 32-core AMD Ryzen Threadripper PRO 9975WX · 512 GB | 4× RTX PRO 6000 Blackwell Max-Q Workstation Edition · 384 GB VRAM |
+| **fox0** | 32-core AMD Ryzen Threadripper 7970X · 256 GB | 2× RTX PRO 6000 Blackwell Workstation Edition · 192 GB VRAM |
+| **fox1** | 64-core AMD EPYC 7713 · 512 GB | CPU worker for Ray jobs and K3s workloads |
+
+**Ceph** runs on four storage hosts (arx1–arx4). Their 20 OSDs provide about 173 TiB of raw capacity. CephFS provides shared files and RBD provides block volumes.
+
+**K3s** spans 17 of the fleet’s 20 hosts. Three nodes (mon1–mon3) run the control plane. The 14 workers are TensorCore, fox0, fox1, the four Ceph hosts, six X11 nodes (x11-0 through x11-5), and coldiron. The wider fleet also includes a remote host and two cloud web servers.
+
+Ray distributes compute jobs across the fleet, and vLLM serves models.
 
 ## What I publish
 
