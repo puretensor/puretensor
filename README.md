@@ -1,29 +1,39 @@
-<p>
-  <a href="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner-light.png?v=3#gh-light-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner-light.png?v=3#gh-light-mode-only" alt="DataPhile fleet. Four Blackwell GPUs on TensorCore and two on fox0 provide 576 GB of GPU memory. fox1 runs CPU jobs. Ceph provides 173 TiB raw storage across four hosts, and K3s spans 17 nodes." width="100%"></a>
-  <a href="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner.png?v=3#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner.png?v=3#gh-dark-mode-only" alt="DataPhile fleet. Four Blackwell GPUs on TensorCore and two on fox0 provide 576 GB of GPU memory. fox1 runs CPU jobs. Ceph provides 173 TiB raw storage across four hosts, and K3s spans 17 nodes." width="100%"></a>
-</p>
+<img src="./dataphile.webp" width="100%" alt="DataPhile. Five blades of black stone rise from the water against a midnight sun.">
 
-I am Heimir Helgason. As founder of PureTensor, I build agentic and memory systems for pureWRIGHT, together with the compute they are proven on. This is my personal profile. The work lives under the [PureTensorAI](https://github.com/PureTensorAI) organisation, alongside the lab's published research and measurements at [puretensor.ai](https://puretensor.ai/lab).
+I’m **Heimir Helgason**, founder of [PureTensor](https://github.com/PureTensorAI). I build [pureWRIGHT](https://puretensor.ai/#system), the agents we use to run the company. I work on what they remember between jobs. When a fault returns, can the agent find the last fix and check that it still works?
+
+## Field notes
+
+**[When two memories disagree](https://puretensor.ai/blog/memory-layer-with-external-anchors)**\
+Sorting passages by date and giving corrections priority raised LongMemEval-S accuracy from 67.4% to 72.8%.
+
+**[What a click misses](https://puretensor.ai/blog/click-accuracy-picks-the-wrong-browser-agent)**\
+One model hit 93.1% of its click targets. On 39 real browser tasks, it finished last.
+
+**[One fault, many fingerprints](https://puretensor.ai/blog/immune-system-reflex-arc)**\
+Invisible Unicode characters gave a single failed image pull more than 70 distinct signatures.
+
+## On the workbench
+
+- **[cu-local](https://github.com/puretensor/cu-local)** runs Codex Computer Use on your Mac with a model you host.
+- **[pTask](https://github.com/PureTensorAI/ptask)** gives people and agents a shared task list. A task with an unchecked requirement stays open.
+- **[TensorCore](https://tc.puretensor.ai/)** is my four-GPU workstation. Take it apart in 3D.
 
 <details>
-<summary>The fleet the work is measured on</summary>
+<summary><b>Inside the fleet</b></summary>
 
-My six NVIDIA RTX PRO 6000 Blackwell GPUs are split across two hosts. Each card has 96 GB of VRAM, for 576 GB across the fleet. A 400 GbE link connects TensorCore and fox0.
+A 400 GbE link connects TensorCore and fox0. Together they run six NVIDIA RTX PRO 6000 Blackwell GPUs with 576 GB of VRAM.
 
-| Node | CPU and system RAM | Compute role |
-| --- | --- | --- |
-| **TensorCore** | 32-core AMD Ryzen Threadripper PRO 9975WX · 512 GB | 4× RTX PRO 6000 Blackwell Max-Q Workstation Edition · 384 GB VRAM |
-| **fox0** | 32-core AMD Ryzen Threadripper 7970X · 256 GB | 2× RTX PRO 6000 Blackwell Workstation Edition · 192 GB VRAM |
-| **fox1** | 64-core AMD EPYC 7713 · 512 GB | CPU worker for Ray jobs and K3s workloads |
+- **TensorCore** · 4× Max-Q cards, 384 GB VRAM. 32-core Threadripper PRO 9975WX with 512 GB RAM.
+- **fox0** · 2× Workstation Edition cards, 192 GB VRAM. 32-core Threadripper 7970X with 256 GB RAM.
+- **fox1** · 64-core EPYC 7713 with 512 GB RAM for CPU workloads.
 
-**Ceph** runs on four storage hosts (arx1–arx4). Their 20 OSDs provide about 173 TiB of raw capacity. CephFS provides shared files and RBD provides block volumes.
+**Ceph** provides 173 TiB of raw storage across four hosts and 20 OSDs. CephFS serves shared files and RBD provides block volumes.
 
-**K3s** spans 17 of the fleet’s 20 hosts. Three nodes (mon1–mon3) run the control plane. The 14 workers are TensorCore, fox0, fox1, the four Ceph hosts, six X11 nodes (x11-0 through x11-5), and coldiron. The wider fleet also includes a remote host and two cloud web servers.
-
-Ray distributes compute jobs across the fleet, and vLLM serves models.
+**K3s** runs on three control plane nodes and 14 workers. Ray distributes jobs across the fleet, and vLLM serves models.
 
 </details>
 
-## Elsewhere
+---
 
-X: [@dataphil3](https://x.com/dataphil3) · Hugging Face: [puretensor](https://huggingface.co/puretensor)
+[Lab](https://puretensor.ai/lab) · [Hugging Face](https://huggingface.co/puretensor) · [@dataphil3](https://x.com/dataphil3)
