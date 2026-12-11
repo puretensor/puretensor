@@ -3,9 +3,10 @@
   <a href="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner.png?v=3#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/puretensor/puretensor/refs/heads/main/dataphile-banner.png?v=3#gh-dark-mode-only" alt="DataPhile fleet. Four Blackwell GPUs on TensorCore and two on fox0 provide 576 GB of GPU memory. fox1 runs CPU jobs. Ceph provides 173 TiB raw storage across four hosts, and K3s spans 17 nodes." width="100%"></a>
 </p>
 
-I build and run the compute behind PureTensor, where we quantize open models and serve them.
+I am Heimir Helgason. As founder of PureTensor, I build agentic and memory systems for pureWRIGHT, together with the compute they are proven on. This is my personal profile. The work lives under the [PureTensorAI](https://github.com/PureTensorAI) organisation, alongside the lab's published research and measurements at [puretensor.ai](https://puretensor.ai/lab).
 
-## The rig
+<details>
+<summary>The fleet the work is measured on</summary>
 
 My six NVIDIA RTX PRO 6000 Blackwell GPUs are split across two hosts. Each card has 96 GB of VRAM, for 576 GB across the fleet. A 400 GbE link connects TensorCore and fox0.
 
@@ -21,9 +22,7 @@ My six NVIDIA RTX PRO 6000 Blackwell GPUs are split across two hosts. Each card 
 
 Ray distributes compute jobs across the fleet, and vLLM serves models.
 
-## What I publish
-
-The company's 4-bit NVFP4 builds of open models live at [PureTensorAI on Hugging Face](https://huggingface.co/PureTensorAI), and its code and inference recipes at [github.com/PureTensorAI](https://github.com/PureTensorAI). Each build is made from the model authors' official BF16 weights and benchmarked against BF16.
+</details>
 
 ## Elsewhere
 
