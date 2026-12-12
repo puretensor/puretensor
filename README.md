@@ -1,4 +1,4 @@
-<img src="./dataphile.webp" width="100%" alt="DataPhile. Five blades of black stone rise from the water against a midnight sun.">
+<img src="./dataphile-workbench.jpg" width="100%" alt="A lamp lights an electronics workbench with an oscilloscope, circuit boards and open notebooks.">
 
 I’m **Heimir Helgason**, founder of [PureTensor](https://github.com/PureTensorAI). I build [pureWRIGHT](https://puretensor.ai/#system), the agents we use to run the company. I work on what they remember between jobs. When a fault returns, can the agent find the last fix and check that it still works?
 
